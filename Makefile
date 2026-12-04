@@ -1,4 +1,4 @@
-all: ucsc2025.pdf
+all: fsttcs26.pdf
 
 %.pdf: %.typ
 	@echo "Compiling $< to $@..."

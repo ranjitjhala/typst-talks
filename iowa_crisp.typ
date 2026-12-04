@@ -1,4 +1,4 @@
-#import "@preview/codly:1.2.0": *
+#import "@preview/codly:1.3.0": *
 #import "@preview/codly-languages:0.1.1": *
 
 #let darkgreen = rgb(0, 125, 38)
@@ -128,10 +128,11 @@
 #let crisp(doc) = {
   show raw: set text(font: codefont, ligatures: true, size: 1.0em)
   show: codly-init.with()
+  state("highlight-inset").update(0pt)
   codly(
     zebra-fill: none,
-    highlight-inset: (x: 0.32em, y: 0pt),
-    highlight-outset: (x: 0pt, y: 0.32em),
+    highlight-inset: 0pt,
+    highlight-outset: (x: 0.15em, y: 0.2em),
     inset: 0.3em,
     number-format: none,
     languages: (
@@ -182,6 +183,33 @@
     [#v(-0.5em) Refinements: _Weave_ #ttpurple[*assertions*] into #ttgreen[*types*]],
     [#v(0.5em) #text(1.2em)[*3. Verified Systems*]],
     [#v(-0.5em) Isolation in Tock OS Kernel],
+  )
+
+  if full {
+    v(-0.8em)
+    stack(dir: ttb, spacing: 1.2em, ..items)
+  } else {
+    let visible = if calc.even(n) {
+      items.slice(0, n - 2).map(hide) + items.slice(n - 2, n)
+    } else {
+      items.slice(0, n - 1).map(hide) + (items.at(n - 1),)
+    }
+    v(-0.8em)
+    stack(dir: ttb, spacing: 1.2em, ..visible)
+  }
+}
+
+
+#let my-outline-fsttcs26(n, full: false) = {
+  let items = (
+    [#text(1.2em)[*1. Problem*]],
+    [#v(-0.5em) Program logic _vs._ 21#super[st] century code],
+    [#v(0.5em) #text(1.2em)[*2. Approach*]],
+    [#v(-0.5em) Refinements and Horn Constraints],
+    [#v(0.5em) #text(1.2em)[*3. Solving*]],
+    [#v(-0.5em) Proof-producing Horn elimination],
+    [#v(0.5em) #text(1.2em)[*4. Results*]],
+    [#v(-0.5em) #ttred("TODO")],
   )
 
   if full {

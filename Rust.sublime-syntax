@@ -1377,6 +1377,8 @@ contexts:
     - include: return-type
     - match: (?=\bwhere\b)
       push: fn-where
+    - match: \brequires\b
+      scope: keyword.other.rust
     - include: else-pop
 
   fn-where:
@@ -1396,7 +1398,7 @@ contexts:
       scope: punctuation.separator.rust
       push:
         - meta_scope: meta.function.return-type.rust
-        - match: '(?=\s*\{|\bwhere\b)'
+        - match: '(?=\s*\{|\b(?:where|requires)\b)'
           pop: true
         - match: '(?=<)'
           push: generic-angles
@@ -1942,7 +1944,7 @@ contexts:
     - match: \b(mut|pub|unsafe|move|ref)\b
       scope: storage.modifier.rust
 
-    - match: \b(crate|extern|where)\b
+    - match: \b(crate|extern|where|requires)\b
       scope: keyword.other.rust
 
     - match: \buse\b
