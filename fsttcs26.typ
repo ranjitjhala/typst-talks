@@ -3,10 +3,10 @@
 #show: crisp
 
 #include "fsttcs26/00-problem.typ"
-// #include "fsttcs26/01-approach.typ"
-// #include "fsttcs26/02-generate.typ"
-// #include "fsttcs26/03-solve.typ"
-// #include "fsttcs26/04-results.typ"
+#include "fsttcs26/01-approach.typ"
+#include "fsttcs26/scratch.typ"
+// #include "fsttcs26/02-solve.typ"
+// #include "fsttcs26/03-results.typ"
 
 #slide[
 

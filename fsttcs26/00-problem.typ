@@ -26,23 +26,6 @@
 ]
 
 
-#let shadow-card(body, radius: 6pt, inset: 0.35em) = context {
-  let card = box(
-    fill: white,
-    stroke: 0.75pt + luma(225),
-    radius: radius,
-    inset: inset,
-    body,
-  )
-  let sz = measure(card)
-  box(width: sz.width, height: sz.height)[
-    #place(dx: 6pt, dy: 7pt, rect(width: sz.width, height: sz.height, radius: radius + 2pt, fill: rgb(0, 0, 0, 10)))
-    #place(dx: 4pt, dy: 5pt, rect(width: sz.width, height: sz.height, radius: radius + 1pt, fill: rgb(0, 0, 0, 15)))
-    #place(dx: 2pt, dy: 2.5pt, rect(width: sz.width, height: sz.height, radius: radius, fill: rgb(0, 0, 0, 20)))
-    #card
-  ]
-}
-
 #slide[
   = #text(1em)[Verification using Program Logic]
 

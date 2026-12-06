@@ -82,6 +82,20 @@
   })
 }
 
+#let ihide(body, outset: (x: 0.2em, top: 0.2em, bottom: 0.45em), alpha: 80%) = context {
+  let sz = measure(body)
+  box[
+    #body
+    #place(top + left, rect(
+      fill: rgb(100%, 100%, 100%, alpha),
+      width: sz.width,
+      height: sz.height,
+      outset: outset,
+    ))
+  ]
+}
+
+
 #let flux_logo() = {
   figure(image("img/flux.png", width: 35%))
 }
@@ -174,7 +188,6 @@
   }
 }
 
-
 #let my-outline-codemetal(n, full: false) = {
   let items = (
     [#text(1.2em)[*1. Problem*]],
@@ -199,13 +212,12 @@
   }
 }
 
-
 #let my-outline-fsttcs26(n, full: false) = {
   let items = (
     [#text(1.2em)[*1. Problem*]],
     [#v(-0.5em) Program logic _vs._ 21#super[st] century code],
     [#v(0.5em) #text(1.2em)[*2. Approach*]],
-    [#v(-0.5em) Refinements and Horn Constraints],
+    [#v(-0.5em) Refinement Types and Horn Constraints],
     [#v(0.5em) #text(1.2em)[*3. Solving*]],
     [#v(-0.5em) Proof-producing Horn elimination],
     [#v(0.5em) #text(1.2em)[*4. Results*]],
@@ -225,3 +237,31 @@
     stack(dir: ttb, spacing: 1.2em, ..visible)
   }
 }
+
+#let shadow-card(body, radius: 6pt, inset: 0.35em) = context {
+  let card = box(
+    fill: white,
+    stroke: 0.75pt + luma(225),
+    radius: radius,
+    inset: inset,
+    body,
+  )
+  let sz = measure(card)
+  box(width: sz.width, height: sz.height)[
+    #place(dx: 6pt, dy: 7pt, rect(width: sz.width, height: sz.height, radius: radius + 2pt, fill: rgb(0, 0, 0, 10)))
+    #place(dx: 4pt, dy: 5pt, rect(width: sz.width, height: sz.height, radius: radius + 1pt, fill: rgb(0, 0, 0, 15)))
+    #place(dx: 2pt, dy: 2.5pt, rect(width: sz.width, height: sz.height, radius: radius, fill: rgb(0, 0, 0, 20)))
+    #card
+  ]
+}
+
+#let hl(fill: yellow, body) = highlight(
+  fill: fill.lighten(75%),
+  // stroke: 0.5pt + fill.darken(15%),
+  radius: 0.15em,
+  extent: 0.12em,
+  body,
+)
+
+#let accent = darkblue
+#let kv(body) = text(fill: accent)[#body]
