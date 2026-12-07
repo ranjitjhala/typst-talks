@@ -218,8 +218,8 @@
     [#v(-0.5em) Program logic _vs._ 21#super[st] century code],
     [#v(0.5em) #text(1.2em)[*2. Approach*]],
     [#v(-0.5em) Refinement Types and Horn Constraints],
-    [#v(0.5em) #text(1.2em)[*3. Solving*]],
-    [#v(-0.5em) Proof-producing Horn elimination],
+    [#v(0.5em) #text(1.2em)[*3. Solver*]],
+    [#v(-0.5em) Proof Producing Horn Solver],
     [#v(0.5em) #text(1.2em)[*4. Results*]],
     [#v(-0.5em) #ttred("TODO")],
   )

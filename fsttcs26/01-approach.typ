@@ -596,7 +596,7 @@
 
   #v(0.5em)
 
-  #toolbox.side-by-side(columns: (0.01fr, 1.65fr, 0.00fr, 1.5fr))[][
+  #toolbox.side-by-side(columns: (0.01fr, 1.65fr, 1.5fr), gutter: 0.5em)[][
     #codly(
       highlights: (),
     )
@@ -615,7 +615,7 @@
       }
       ```
     ]
-  ][][
+  ][
     #align(left)[
       #set text(size: 0.70em)
       #set par(leading: 0.5em)
@@ -638,7 +638,7 @@
 
   #v(0.5em)
 
-  #toolbox.side-by-side(columns: (0.01fr, 1.65fr, 0.00fr, 1.5fr))[][
+  #toolbox.side-by-side(columns: (0.01fr, 1.65fr, 1.5fr), gutter: 0.5em)[][
     #codly(
       highlights: (
         (line: 4, start: 14, end: 16, fill: yellow),
@@ -659,7 +659,7 @@
       }
       ```
     ]
-  ][][
+  ][
     #align(left)[
       #set text(size: 0.70em)
       #set par(leading: 0.5em)
@@ -683,7 +683,7 @@
 
   #v(0.5em)
 
-  #toolbox.side-by-side(columns: (0.01fr, 1.65fr, 0.00fr, 1.5fr))[][
+  #toolbox.side-by-side(columns: (0.01fr, 1.65fr, 1.5fr), gutter: 0.5em)[][
     #codly(
       highlights: (
         (line: 4, start: 25, end: 28, fill: yellow),
@@ -705,7 +705,7 @@
       }
       ```
     ]
-  ][][
+  ][
     #align(left)[
       #set text(size: 0.70em)
       #set par(leading: 0.5em)
@@ -729,7 +729,7 @@
 
   #v(0.5em)
 
-  #toolbox.side-by-side(columns: (0.01fr, 1.65fr, 0.00fr, 1.5fr))[][
+  #toolbox.side-by-side(columns: (0.01fr, 1.65fr, 1.5fr), gutter: 0.5em)[][
     #codly(
       highlights: (
         (line: 5, start: 3, end: 22, fill: yellow),
@@ -750,7 +750,7 @@
       }
       ```
     ]
-  ][][
+  ][
     #align(left)[
       #set text(size: 0.70em)
       #set par(leading: 0.5em)
@@ -775,7 +775,7 @@
 
   #v(0.5em)
 
-  #toolbox.side-by-side(columns: (0.01fr, 1.65fr, 0.00fr, 1.5fr))[][
+  #toolbox.side-by-side(columns: (0.01fr, 1.65fr, 1.5fr), gutter: 0.5em)[][
     #codly(
       highlights: (
         (line: 6, start: 5, end: 30, fill: yellow),
@@ -796,7 +796,7 @@
       }
       ```
     ]
-  ][][
+  ][
     #align(left)[
       #set text(size: 0.70em)
       #set par(leading: 0.5em)
@@ -820,7 +820,7 @@
 
   #v(0.5em)
 
-  #toolbox.side-by-side(columns: (0.01fr, 1.65fr, 0.00fr, 1.5fr))[][
+  #toolbox.side-by-side(columns: (0.01fr, 1.65fr, 1.5fr), gutter: 0.5em)[][
     #codly(
       highlights: (
         (line: 7, start: 5, end: 8, fill: yellow),
@@ -841,7 +841,7 @@
       }
       ```
     ]
-  ][][
+  ][
     #align(left)[
       #set text(size: 0.70em)
       #set par(leading: 0.5em)
@@ -867,7 +867,7 @@
 
   #v(0.5em)
 
-  #toolbox.side-by-side(columns: (0.01fr, 1.65fr, 0.00fr, 1.5fr))[][
+  #toolbox.side-by-side(columns: (0.01fr, 1.65fr, 1.5fr), gutter: 0.5em)[][
     #codly(
       highlights: (
         (line: 8, start: 5, end: 30, fill: yellow),
@@ -888,7 +888,7 @@
       }
       ```
     ]
-  ][][
+  ][
     #align(left)[
       #set text(size: 0.70em)
       #set par(leading: 0.5em)
@@ -936,7 +936,7 @@
     ]
   ][
     #align(left)[
-      #set text(size: 0.70em)
+      #set text(size: 0.85em)
       #set par(leading: 0.5em)
 
       $forall x, y.$ \
@@ -948,3 +948,25 @@
     ]
   ]
 ]
+
+#slide[
+  #v(-3em)
+
+  = Refinement Types _to_ Horn Constraints
+
+  #v(2.5em)
+
+  #toolbox.side-by-side(columns: (0.05fr, 2fr, 1.5fr))[][
+    #figure(image("../img/flex-pipeline-generate.png", height: 1.7in))
+  ][
+    #align(left)[
+      #hide[1. Refinement Types]
+
+      #hide[2. Horn Constraints]
+
+      3. Generation
+    ]
+  ]
+]
+
+#slide[#my-outline-fsttcs26(4)]
