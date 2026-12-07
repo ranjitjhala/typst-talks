@@ -146,7 +146,7 @@
   codly(
     zebra-fill: none,
     highlight-inset: 0pt,
-    highlight-outset: (x: 0.15em, y: 0.2em),
+    highlight-outset: (x: 0.15em, y: 0.4em),
     inset: 0.3em,
     number-format: none,
     languages: (
@@ -255,11 +255,11 @@
   ]
 }
 
-#let hl(fill: yellow, body) = highlight(
-  fill: fill.lighten(75%),
-  // stroke: 0.5pt + fill.darken(15%),
-  radius: 0.15em,
-  extent: 0.12em,
+#let hl(fill: yellow, body) = box(
+  fill: fill.lighten(80%),
+  stroke: 0.5pt + fill,
+  radius: 0.2em,
+  outset: (x: 0.15em, y: 0.25em),
   body,
 )
 
