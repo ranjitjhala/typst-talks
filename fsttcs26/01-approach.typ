@@ -590,8 +590,6 @@
   ]
 ]
 
-
-
 #slide[
 
   = From Refinement Types _to_ CHCs (2/2)
@@ -621,16 +619,332 @@
     #align(left)[
       #set text(size: 0.70em)
       #set par(leading: 0.5em)
+      \ // #h(3em)  *Closure Parameter*\
+      \ // #h(2.5em)  `j` : #ty[`usize`]`{`$v$`:` #kv[$kappa(v, x, y)$]`}`
+
+      \ // $forall x, y.$ \
+      \ // #h(0.8em) $forall j. space$ #kv[$kappa(j, x, y)$] $-> j < x and j < y$ \
+      \ // #h(0.8em) $and space x < y ->$ \
+      \ // #h(1.8em) $forall v. space 0 <= v < x ->$ #kv[$kappa(v, x, y)$] \
+      \ // #h(0.8em) $and space x >= y ->$ \
+      \ // #h(1.8em) $forall v. space 0 <= v < y ->$ #kv[$kappa(v, x, y)$]
+    ]
+  ]
+]
+
+#slide[
+
+  = From Refinement Types _to_ CHCs (2/2)
+
+  #v(0.5em)
+
+  #toolbox.side-by-side(columns: (0.01fr, 1.65fr, 0.00fr, 1.5fr))[][
+    #codly(
+      highlights: (
+        (line: 4, start: 14, end: 16, fill: yellow),
+      ),
+    )
+    #text(size: 0.66em)[
+      ```rust
+      fn dot(x: &[f64], y: &[f64]) -> f64
+      {
+        let mut res = 0.0;
+        let body = |j|{res += x[j] * y[j]};
+        if x.len() < y.len() {
+          for_each(0, x.len(), body);
+        } else {
+          for_each(0, y.len(), body);
+        }
+        res
+      }
+      ```
+    ]
+  ][][
+    #align(left)[
+      #set text(size: 0.70em)
+      #set par(leading: 0.5em)
       #h(3em)  *Closure Parameter*\
-      #h(2.5em)  `j` : #ty[`usize`]`{`$v$`:` #kv[$kappa(v, x, y)$]`}`
+      #h(2.5em)  `j` : #ty[`usize`]`{`#hl[$v : #kv[$kappa(v, x, y)$]$]`}`
+
+
+      \ // $forall x, y.$ \
+      \ // #h(0.8em) $forall j. space$ #kv[$kappa(j, x, y)$] $-> j < x and j < y$ \
+      \ // #h(0.8em) $and space x < y ->$ \
+      \ // #h(1.8em) $forall v. space 0 <= v < x ->$ #kv[$kappa(v, x, y)$] \
+      \ // #h(0.8em) $and space x >= y ->$ \
+      \ // #h(1.8em) $forall v. space 0 <= v < y ->$ #kv[$kappa(v, x, y)$]
+    ]
+  ]
+]
+
+#slide[
+
+  = From Refinement Types _to_ CHCs (2/2)
+
+  #v(0.5em)
+
+  #toolbox.side-by-side(columns: (0.01fr, 1.65fr, 0.00fr, 1.5fr))[][
+    #codly(
+      highlights: (
+        (line: 4, start: 25, end: 28, fill: yellow),
+        (line: 4, start: 32, end: 35, fill: yellow),
+      ),
+    )
+    #text(size: 0.66em)[
+      ```rust
+      fn dot(x: &[f64], y: &[f64]) -> f64
+      {
+        let mut res = 0.0;
+        let body = |j|{res += x[j] * y[j]};
+        if x.len() < y.len() {
+          for_each(0, x.len(), body);
+        } else {
+          for_each(0, y.len(), body);
+        }
+        res
+      }
+      ```
+    ]
+  ][][
+    #align(left)[
+      #set text(size: 0.70em)
+      #set par(leading: 0.5em)
+      #h(3em)  *Closure Parameter*\
+      #h(2.5em)  `j` : #ty[`usize`]`{`$v : #kv[$kappa(v, x, y)$]$`}`
+
 
       $forall x, y.$ \
-      #h(0.8em) $forall j. space$ #kv[$kappa(j, x, y)$] $-> j < x and j < y$ \
-      #h(0.8em) $and space x < y ->$ \
+      #h(0.8em) $forall j. space$ #kv[$kappa(j, x, y)$] $->$ #hl[$j < x and j < y$] \
+      \ // #h(0.8em) $and space x < y ->$ \
+      \ // #h(1.8em) $forall v. space 0 <= v < x ->$ #kv[$kappa(v, x, y)$] \
+      \ // #h(0.8em) $and space x >= y ->$ \
+      \ // #h(1.8em) $forall v. space 0 <= v < y ->$ #kv[$kappa(v, x, y)$]
+    ]
+  ]
+]
+
+#slide[
+
+  = From Refinement Types _to_ CHCs (2/2)
+
+  #v(0.5em)
+
+  #toolbox.side-by-side(columns: (0.01fr, 1.65fr, 0.00fr, 1.5fr))[][
+    #codly(
+      highlights: (
+        (line: 5, start: 3, end: 22, fill: yellow),
+      ),
+    )
+    #text(size: 0.66em)[
+      ```rust
+      fn dot(x: &[f64], y: &[f64]) -> f64
+      {
+        let mut res = 0.0;
+        let body = |j|{res += x[j] * y[j]};
+        if x.len() < y.len() {
+          for_each(0, x.len(), body);
+        } else {
+          for_each(0, y.len(), body);
+        }
+        res
+      }
+      ```
+    ]
+  ][][
+    #align(left)[
+      #set text(size: 0.70em)
+      #set par(leading: 0.5em)
+      #h(3em)  *Closure Parameter*\
+      #h(2.5em)  `j` : #ty[`usize`]`{`$v : #kv[$kappa(v, x, y)$]$`}`
+
+
+      $forall x, y.$ \
+      #h(0.8em) $forall j. space$ #kv[$kappa(j, x, y)$] $->$ $j < x and j < y$ \
+      #h(0.8em) $and space$ #hl[$x < y ->$] \
+      \ // #h(1.8em) $forall v. space 0 <= v < x ->$ #kv[$kappa(v, x, y)$] \
+      \ // #h(0.8em) $and space x >= y ->$ \
+      \ // #h(1.8em) $forall v. space 0 <= v < y ->$ #kv[$kappa(v, x, y)$]
+    ]
+  ]
+]
+
+
+#slide[
+
+  = From Refinement Types _to_ CHCs (2/2)
+
+  #v(0.5em)
+
+  #toolbox.side-by-side(columns: (0.01fr, 1.65fr, 0.00fr, 1.5fr))[][
+    #codly(
+      highlights: (
+        (line: 6, start: 5, end: 30, fill: yellow),
+      ),
+    )
+    #text(size: 0.66em)[
+      ```rust
+      fn dot(x: &[f64], y: &[f64]) -> f64
+      {
+        let mut res = 0.0;
+        let body = |j|{res += x[j] * y[j]};
+        if x.len() < y.len() {
+          for_each(0, x.len(), body);
+        } else {
+          for_each(0, y.len(), body);
+        }
+        res
+      }
+      ```
+    ]
+  ][][
+    #align(left)[
+      #set text(size: 0.70em)
+      #set par(leading: 0.5em)
+      #h(3em)  *Closure Parameter*\
+      #h(2.5em)  `j` : #ty[`usize`]`{`$v : #kv[$kappa(v, x, y)$]$`}`
+
+
+      $forall x, y.$ \
+      #h(0.8em) $forall j. space$ #kv[$kappa(j, x, y)$] $->$ $j < x and j < y$ \
+      #h(0.8em) $and space$ $x < y ->$ \
+      #h(1.8em) #hl[$forall v. space 0 <= v < x -> kappa(v, x, y)$] \
+      \
+      #h(0.5em) *Function Subtyping* `body <: f`
+    ]
+  ]
+]
+
+#slide[
+
+  = From Refinement Types _to_ CHCs (2/2)
+
+  #v(0.5em)
+
+  #toolbox.side-by-side(columns: (0.01fr, 1.65fr, 0.00fr, 1.5fr))[][
+    #codly(
+      highlights: (
+        (line: 7, start: 5, end: 8, fill: yellow),
+      ),
+    )
+    #text(size: 0.66em)[
+      ```rust
+      fn dot(x: &[f64], y: &[f64]) -> f64
+      {
+        let mut res = 0.0;
+        let body = |j|{res += x[j] * y[j]};
+        if x.len() < y.len() {
+          for_each(0, x.len(), body);
+        } else {
+          for_each(0, y.len(), body);
+        }
+        res
+      }
+      ```
+    ]
+  ][][
+    #align(left)[
+      #set text(size: 0.70em)
+      #set par(leading: 0.5em)
+      #h(3em)  *Closure Parameter*\
+      #h(2.5em)  `j` : #ty[`usize`]`{`$v : #kv[$kappa(v, x, y)$]$`}`
+
+
+      $forall x, y.$ \
+      #h(0.8em) $forall j. space$ #kv[$kappa(j, x, y)$] $->$ $j < x and j < y$ \
+      #h(0.8em) $and space$ $x < y ->$ \
+      #h(1.8em) $forall v. space 0 <= v < x ->$ #kv[$kappa(v, x, y)$] \
+      #h(0.8em) #hl[$and space x >= y ->$] \
+      \ // #h(1.8em) $forall v. space 0 <= v < y ->$ #kv[$kappa(v, x, y)$]
+
+    ]
+  ]
+]
+
+
+#slide[
+
+  = From Refinement Types _to_ CHCs (2/2)
+
+  #v(0.5em)
+
+  #toolbox.side-by-side(columns: (0.01fr, 1.65fr, 0.00fr, 1.5fr))[][
+    #codly(
+      highlights: (
+        (line: 8, start: 5, end: 30, fill: yellow),
+      ),
+    )
+    #text(size: 0.66em)[
+      ```rust
+      fn dot(x: &[f64], y: &[f64]) -> f64
+      {
+        let mut res = 0.0;
+        let body = |j|{res += x[j] * y[j]};
+        if x.len() < y.len() {
+          for_each(0, x.len(), body);
+        } else {
+          for_each(0, y.len(), body);
+        }
+        res
+      }
+      ```
+    ]
+  ][][
+    #align(left)[
+      #set text(size: 0.70em)
+      #set par(leading: 0.5em)
+      #h(3em)  *Closure Parameter*\
+      #h(2.5em)  `j` : #ty[`usize`]`{`$v : #kv[$kappa(v, x, y)$]$`}`
+
+
+      $forall x, y.$ \
+      #h(0.8em) $forall j. space$ #kv[$kappa(j, x, y)$] $->$ $j < x and j < y$ \
+      #h(0.8em) $and space$ $x < y ->$ \
       #h(1.8em) $forall v. space 0 <= v < x ->$ #kv[$kappa(v, x, y)$] \
       #h(0.8em) $and space x >= y ->$ \
-      #h(1.8em) $forall v. space 0 <= v < y ->$ #kv[$kappa(v, x, y)$]
+      #h(1.8em) #hl[$forall v. space 0 <= v < y -> kappa(v, x, y)$] \
+    ]
+  ]
+]
 
+
+
+
+#slide[
+
+  = From Refinement Types _to_ CHCs (2/2)
+
+  #v(0.5em)
+
+  #toolbox.side-by-side(columns: (0.01fr, 1.65fr, 1.5fr), gutter: 0.5em)[][
+    #codly(
+      highlights: (),
+    )
+    #text(size: 0.66em)[
+      ```rust
+      fn dot(x: &[f64], y: &[f64]) -> f64
+      {
+        let mut res = 0.0;
+        let body = |j|{res += x[j] * y[j]};
+        if x.len() < y.len() {
+          for_each(0, x.len(), body);
+        } else {
+          for_each(0, y.len(), body);
+        }
+        res
+      }
+      ```
+    ]
+  ][
+    #align(left)[
+      #set text(size: 0.70em)
+      #set par(leading: 0.5em)
+
+      $forall x, y.$ \
+      #h(0.8em) $forall j. space$ #kv[$kappa(j, x, y)$] $->$ $j < x and j < y$ \
+      #h(0.8em) $and space$ $x < y ->$ \
+      #h(1.8em) $forall v. space 0 <= v < x ->$ #kv[$kappa(v, x, y)$] \
+      #h(0.8em) $and space x >= y ->$ \
+      #h(1.8em) $forall v. space 0 <= v < y ->$ #kv[$kappa(v, x, y)$] \
     ]
   ]
 ]
