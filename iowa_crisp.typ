@@ -215,10 +215,10 @@
 #let my-outline-fsttcs26(n, full: false) = {
   let items = (
     [#text(1.2em)[*1. Problem*]],
-    [#v(-0.5em) Program logic _vs._ 21#super[st] century code],
+    [#v(-0.5em) Program logic _vs._ code],
     [#v(0.5em) #text(1.2em)[*2. Approach*]],
-    [#v(-0.5em) Refinement Types and Horn Constraints],
-    [#v(0.5em) #text(1.2em)[*3. Solver*]],
+    [#v(-0.5em) Refinements & Constraints],
+    [#text(1.2em)[*3. Solver*]],
     [#v(-0.5em) Proof Producing Horn Solver],
     [#v(0.5em) #text(1.2em)[*4. Results*]],
     [#v(-0.5em) #ttred("TODO")],
@@ -226,15 +226,24 @@
 
   if full {
     v(-0.8em)
-    stack(dir: ttb, spacing: 1.2em, ..items)
+    let full-items = items.slice(0, 4) + ([#v(0.5em) #items.at(4)],) + items.slice(5)
+    stack(dir: ttb, spacing: 1.2em, ..full-items)
   } else {
     let visible = if calc.even(n) {
       items.slice(0, n - 2).map(hide) + items.slice(n - 2, n)
     } else {
       items.slice(0, n - 1).map(hide) + (items.at(n - 1),)
     }
+    let left-items = visible.slice(0, calc.min(4, visible.len()))
+    let right-items = if visible.len() > 4 { visible.slice(4) } else { () }
     v(-0.8em)
-    stack(dir: ttb, spacing: 1.2em, ..visible)
+    set text(size: 0.9em)
+    pad(left: 1.5em, grid(
+      columns: (1fr, 1fr),
+      column-gutter: 0em,
+      align: left + top,
+      stack(dir: ttb, spacing: 1.2em, ..left-items), stack(dir: ttb, spacing: 1.2em, ..right-items),
+    ))
   }
 }
 
@@ -265,3 +274,10 @@
 
 #let accent = darkblue
 #let kv(body) = text(fill: accent)[#body]
+
+#let cstr_panel(body) = rect(
+  stroke: 1pt + luma(170),
+  radius: 6pt,
+  inset: (x: 0.8em, y: 0.7em),
+  align(left, body),
+)
