@@ -1184,7 +1184,7 @@
       uncover("2-")[
         #diagram(
           spacing: (2.5em, 0em),
-          edge((0, 0), (1.3, 0), "=>", stroke: 2pt + black, label: [*`zap`*], label-sep: 0.8em),
+          edge((0, 0), (1.3, 0), "=>", stroke: 2pt + black, label: [*`zap `*], label-sep: 0.8em),
         )
       ],
 
@@ -1205,8 +1205,8 @@
       uncover("3-")[
         #diagram(
           spacing: (2.5em, 0em),
-          edge((0, 0), (1.3, 0), "=>", stroke: 2pt + black, label: [*`grind`*], label-sep: 0.8em),
-        ),
+          edge((0, 0), (1.3, 0), "=>", stroke: 2pt + black, label: [*`grind `*], label-sep: 0.8em),
+        )
       ],
       uncover("3-")[
         #text(size: 1.5em)[
@@ -1226,11 +1226,9 @@
 
   #toolbox.side-by-side[
 
-    #uncover("2-")[
-      *Solution*
+    *Solution*
 
-      Disjunction of _hypotheses_
-    ]
+    Disjunction of _hypotheses_
 
   ][
     #uncover("3-")[

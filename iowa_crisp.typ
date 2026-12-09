@@ -273,9 +273,9 @@
   body,
 )
 
-#let hl_even(body) = box(
-  fill: yellow.lighten(80%),
-  stroke: 0.5pt + yellow,
+#let hl_even(color: yellow, body) = box(
+  fill: color.lighten(80%),
+  stroke: 0.5pt + color,
   radius: 0.2em,
   outset: (x: 0.15em, y: 0.15em),
   {
@@ -284,6 +284,20 @@
     body
   },
 )
+
+
+// #let hl_even(body) = box(
+//   fill: yellow.lighten(80%),
+//   stroke: 0.5pt + yellow,
+//   radius: 0.2em,
+//   outset: (x: 0.15em, y: 0.15em),
+//   {
+//     set text(top-edge: "bounds", bottom-edge: "bounds")
+//     box(height: 0.95em, baseline: 0.2em)
+//     body
+//   },
+// )
+
 #let flathl(fill: yellow, body) = box(
   fill: fill.lighten(80%),
   radius: 0.2em,
