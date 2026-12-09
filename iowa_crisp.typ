@@ -301,10 +301,10 @@
 #let accent = darkblue
 #let kv(body) = text(fill: accent)[#body]
 
-#let cstr_panel(body, width: auto, height: auto) = rect(
+#let cstr_panel(body, width: auto, height: auto, linecolor: luma(170)) = rect(
   width: width,
   height: height,
-  stroke: 1pt + luma(170),
+  stroke: 1pt + linecolor,
   radius: 6pt,
   inset: (x: 0.8em, y: 0.7em),
   align(left, body),
