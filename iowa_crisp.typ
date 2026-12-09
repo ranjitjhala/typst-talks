@@ -294,7 +294,6 @@
   },
 )
 
-#let pad_eq_dot = $space eq.dot space$
 #let smAnd = math.class("binary", text(0.8em)[$and$])
 #let smOr = math.class("binary", text(0.8em)[$or$])
 #let smNot = math.class("unary", text(0.8em)[$not$])

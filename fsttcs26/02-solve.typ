@@ -314,9 +314,9 @@
       [
         *Abbreviate*
         $
-          #ttgreen[*$P$*] & #ttgreen[$space eq.dot space x < y$] \
-          #ttwhite[*$Q$*] & #ttwhite[$space eq.dot space 0 <= v and v < x$] \
-          #ttwhite[*$R$*] & #ttwhite[$space eq.dot space v < x and v < y$]
+          #ttgreen[*$P$*] & #ttgreen[$space dot(eq) space x < y$] \
+          #ttwhite[*$Q$*] & #ttwhite[$space dot(eq) space 0 <= v and v < x$] \
+          #ttwhite[*$R$*] & #ttwhite[$space dot(eq) space v < x and v < y$]
         $
       ],
     )
@@ -352,9 +352,9 @@
       [
         *Abbreviate*
         $
-          #ttgreen[*$P$*] & #ttgreen[$space eq.dot space x < y$] \
-          #ttwhite[*$Q$*] & #ttwhite[$space eq.dot space 0 <= v and v < x$] \
-          #ttwhite[*$R$*] & #ttwhite[$space eq.dot space v < x and v < y$]
+          #ttgreen[*$P$*] & #ttgreen[$space dot(eq) space x < y$] \
+          #ttwhite[*$Q$*] & #ttwhite[$space dot(eq) space 0 <= v and v < x$] \
+          #ttwhite[*$R$*] & #ttwhite[$space dot(eq) space v < x and v < y$]
         $
       ],
     )
@@ -390,9 +390,9 @@
       [
         *Abbreviate*
         $
-                         P & space eq.dot space x < y \
-          #ttpurple[*$Q$*] & #ttpurple[$space eq.dot space 0 <= v and v < x$] \
-           #ttwhite[*$R$*] & #ttwhite[$space eq.dot space v < x and v < y$]
+                         P & space dot(eq) space x < y \
+          #ttpurple[*$Q$*] & #ttpurple[$space dot(eq) space 0 <= v and v < x$] \
+           #ttwhite[*$R$*] & #ttwhite[$space dot(eq) space v < x and v < y$]
         $
       ],
     )
@@ -429,9 +429,9 @@
       [
         *Abbreviate*
         $
-                         P & space eq.dot space x < y \
-          #ttpurple[*$Q$*] & #ttpurple[$space eq.dot space 0 <= v and v < x$] \
-           #ttwhite[*$R$*] & #ttwhite[$space eq.dot space v < x and v < y$]
+                         P & space dot(eq) space x < y \
+          #ttpurple[*$Q$*] & #ttpurple[$space dot(eq) space 0 <= v and v < x$] \
+           #ttwhite[*$R$*] & #ttwhite[$space dot(eq) space v < x and v < y$]
         $
       ],
     )
@@ -467,9 +467,9 @@
       [
         *Abbreviate*
         $
-                      P & space eq.dot space x < y \
-                      Q & space eq.dot space 0 <= v and v < x \
-          #ttred[*$R$*] & #ttred[$space eq.dot space v < x and v < y$]
+                      P & space dot(eq) space x < y \
+                      Q & space dot(eq) space 0 <= v and v < x \
+          #ttred[*$R$*] & #ttred[$space dot(eq) space v < x and v < y$]
         $
       ],
     )
@@ -506,9 +506,9 @@
       [
         *Abbreviate*
         $
-                      P & space eq.dot space x < y \
-                      Q & space eq.dot space 0 <= v and v < x \
-          #ttred[*$R$*] & #ttred[$space eq.dot space v < x and v < y$]
+                      P & space dot(eq) space x < y \
+                      Q & space dot(eq) space 0 <= v and v < x \
+          #ttred[*$R$*] & #ttred[$space dot(eq) space v < x and v < y$]
         $
       ],
     )
@@ -554,7 +554,7 @@
 
         #cstr_panel(width: 18.15em)[
           #text(size: 1.05em)[
-            $kappa(v, x, y) space eq.dot space #ttblack[*$???$*]$
+            $kappa(v, x, y) space dot(eq) space #ttblack[*$???$*]$
           ]
         ]
       ],
@@ -598,7 +598,7 @@
 
         #cstr_panel(width: 18.15em)[
           #text(size: 0.95em)[
-            $kappa(v, x, y) space eq.dot space #ttblack[*$???$*]$
+            $kappa(v, x, y) space dot(eq) space #ttblack[*$???$*]$
           ]
         ]
       ],
@@ -642,7 +642,7 @@
 
         #cstr_panel(width: 18.15em)[
           #text(size: 0.95em)[
-            $kappa(v, x, y) space eq.dot space ksol$
+            $kappa(v, x, y) space dot(eq) space ksol$
           ]
         ]
       ],
@@ -702,7 +702,7 @@
     )
   ]
 
-  $kappa(v, x, y) space eq.dot space bot smOr (#ttgreen[*$(P smAnd Q)$*] smOr #ttpurple[*$(smNot P smAnd R)$*]) space eq.dot$ *$S$*
+  $kappa(v, x, y) space dot(eq) space bot smOr (#ttgreen[*$(P smAnd Q)$*] smOr #ttpurple[*$(smNot P smAnd R)$*]) space dot(eq)$ *$S$*
 ]
 
 
@@ -757,7 +757,7 @@
     )
   ]
 
-  $kappa(v, x, y) space eq.dot space bot smOr (#ttgreen[*$(P smAnd Q)$*] smOr #ttpurple[*$(smNot P smAnd R)$*]) space eq.dot$ *$S$*
+  $kappa(v, x, y) space dot(eq) space bot smOr (#ttgreen[*$(P smAnd Q)$*] smOr #ttpurple[*$(smNot P smAnd R)$*]) space dot(eq)$ *$S$*
 ]
 
 
@@ -810,7 +810,7 @@
 
   #v(0.5em)
 
-  $kappa(v, x, y) space eq.dot space bot smOr (#ttgreen[*$(P smAnd Q)$*] smOr #ttpurple[*$(smNot P smAnd R)$*]) space eq.dot$ *$S$*
+  $kappa(v, x, y) space dot(eq) space bot smOr (#ttgreen[*$(P smAnd Q)$*] smOr #ttpurple[*$(smNot P smAnd R)$*]) space dot(eq)$ *$S$*
 ]
 
 
@@ -864,7 +864,7 @@
 
   #v(0.5em)
 
-  $kappa(v, x, y) space eq.dot space bot smOr (#ttgreen[*$(P smAnd Q)$*] smOr #ttpurple[*$(smNot P smAnd R)$*]) space eq.dot$ *$S$*
+  $kappa(v, x, y) space dot(eq) space bot smOr (#ttgreen[*$(P smAnd Q)$*] smOr #ttpurple[*$(smNot P smAnd R)$*]) space dot(eq)$ *$S$*
 ]
 
 
@@ -919,7 +919,7 @@
 
   #v(0.5em)
 
-  $kappa(v, x, y) space eq.dot space bot smOr (#ttgreen[*$(P smAnd Q)$*] smOr #ttpurple[*$(smNot P smAnd R)$*]) space eq.dot$ *$S$*
+  $kappa(v, x, y) space dot(eq) space bot smOr (#ttgreen[*$(P smAnd Q)$*] smOr #ttpurple[*$(smNot P smAnd R)$*]) space dot(eq)$ *$S$*
 ]
 
 

@@ -4,10 +4,46 @@
 
 #include "fsttcs26/00-problem.typ"
 #include "fsttcs26/01-approach.typ"
-#include "fsttcs26/02-solve.typ"
-// #include "fsttcs26/03-results.typ"
-#include "fsttcs26/scratch.typ"
+#include "fsttcs26/02-zap.typ"
+#include "fsttcs26/03-fix.typ"
+// #include "fsttcs26/04-results.typ"
+// #include "fsttcs26/scratch.typ"
 
+
+#slide[
+
+  = Proof Producing Horn Solving
+
+  #v(0.8em)
+
+  #text(0.98em)[
+
+    #hide[
+      *Tactic `Zap`* \
+      Solve *_acyclic_* $kappa$-variables
+
+      *Tactic `Fix`* \
+      Solve *_cyclic_* $kappa$-variables
+    ]
+
+    *$mu$-Specifications* \
+    Proved with Lean machinery
+  ]
+]
+
+// constraint: utf8_blah
+
+#slide[
+  #my-outline-fsttcs26(8)
+]
+
+#slide[
+  Jumple
+]
+
+#slide[
+  = HEREHEREHERE
+]
 #slide[
 
   #text(size: 30pt)[*Foundational Constraints _for_ Expressive Refinements*]
