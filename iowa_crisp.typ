@@ -18,6 +18,7 @@
 #let ttgreen(body) = ttcol(body, darkgreen)
 #let ttpurple(body) = ttcol(body, lavender)
 #let ttwhite(body) = ttcol(body, white)
+#let ttblack(body) = ttcol(body, black)
 
 #let todo(body) = {
   text(size: 2em)[#ttred[*TODO*: #body]]
@@ -272,12 +273,47 @@
   body,
 )
 
+#let hl_even(body) = box(
+  fill: yellow.lighten(80%),
+  stroke: 0.5pt + yellow,
+  radius: 0.2em,
+  outset: (x: 0.15em, y: 0.15em),
+  {
+    set text(top-edge: "bounds", bottom-edge: "bounds")
+    box(height: 0.95em, baseline: 0.2em)
+    body
+  },
+)
+#let flathl(fill: yellow, body) = box(
+  fill: fill.lighten(80%),
+  radius: 0.2em,
+  outset: (x: 0.12em, y: 0.12em),
+  {
+    set text(top-edge: "bounds", bottom-edge: "bounds")
+    body
+  },
+)
+
+#let pad_eq_dot = $space eq.dot space$
+#let smAnd = math.class("binary", text(0.8em)[$and$])
+#let smOr = math.class("binary", text(0.8em)[$or$])
+#let smNot = math.class("unary", text(0.8em)[$not$])
+
 #let accent = darkblue
 #let kv(body) = text(fill: accent)[#body]
 
-#let cstr_panel(body) = rect(
+#let cstr_panel(body, width: auto, height: auto) = rect(
+  width: width,
+  height: height,
   stroke: 1pt + luma(170),
   radius: 6pt,
   inset: (x: 0.8em, y: 0.7em),
   align(left, body),
+)
+
+#let cstr_box(body, color: darkblue) = box(
+  stroke: 1pt + color,
+  radius: 3pt,
+  outset: (x: 0.2em, y: 0.35em),
+  body,
 )
