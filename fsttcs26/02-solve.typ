@@ -1155,32 +1155,72 @@
 
 ]
 
-
-
 #slide[
+  #v(-1.5em)
+  = Solve & Eliminate _Acyclic_ Variables
+  #v(2em)
 
-  = Proof Producing Horn Solving
+  #set text(size: 0.52em)
+  #set par(leading: 0.4em)
 
-  #v(1em)
+  #align(center)[
+    #grid(
+      columns: (auto, auto, auto, auto, auto),
+      column-gutter: 1.5em,
+      row-gutter: 0.1em,
+      align: center + horizon,
+      cstr_panel(width: 12em)[
+        #v(-0.5em)
+        $exists kappa, forall x, y,$ \
+        #h(1em) $forall v, space$#kv[$kappa(v, x, y)$] $->$ \
+        #h(2em) $v < x and v < y$ \
+        $and space x < y ->$ \
+        #h(1em) $forall v, space 0 <= v and v < x ->$ \
+        #h(2em) #kv[$kappa(v, x, y)$] \
+        $and space x >= y ->$ \
+        #h(1em) $forall v, space 0 <= v and v < y ->$ \
+        #h(2em) #kv[$kappa(v, x, y)$] \
+      ],
+      uncover("2-")[
+        #diagram(
+          spacing: (2.5em, 0em),
+          edge((0, 0), (1.3, 0), "=>", stroke: 2pt + black, label: [*`zap`*], label-sep: 0.8em),
+        )
+      ],
 
-  #text(1.3em)[
-
-    #hide[
-      *Tactic `Zap`* \
-      Solve *_acyclic_* $kappa$-variables
-    ]
-
-    *Tactic `Fix`* \
-    Solve *_cyclic_* $kappa$-variables
-
+      uncover("2-")[
+        #cstr_panel(width: 21em)[
+          #v(-0.5em)
+          $forall x, y,$ \
+          #h(1em) $forall v, space ((x < y smAnd v < x) smOr (x >= y smAnd v < y)) ->$ \
+          #h(2em) $v < x and v < y$ \
+          $and space x < y ->$ \
+          #h(1em) $forall v, space 0 <= v and v < x ->$ \
+          #h(2em) $top$ \
+          $and space x >= y ->$ \
+          #h(1em) $forall v, space 0 <= v and v < y ->$ \
+          #h(2em) $top$ \
+        ]
+      ],
+      uncover("3-")[
+        #diagram(
+          spacing: (2.5em, 0em),
+          edge((0, 0), (1.3, 0), "=>", stroke: 2pt + black, label: [*`grind`*], label-sep: 0.8em),
+        ),
+      ],
+      uncover("3-")[
+        #text(size: 1.5em)[
+          *no*\
+          *goals*
+        ]
+      ],
+    )
   ]
 ]
 
-
-
 #slide[
 
-  = Solve _acyclic_ $kappa$-variables
+  = Solve & Eliminate _Acyclic_ Variables
 
   #v(2em)
 
@@ -1211,10 +1251,10 @@
 
     #hide[
       *Tactic `Zap`* \
-      Solve *_acyclic_* $kappa$-variables
+      Solve & Eliminate *_acyclic_* $kappa$-variables
     ]
     *Tactic `Fix`* \
-    Solve *_cyclic_* $kappa$-variables
+    Solve & Eliminate *_cyclic_* $kappa$-variables
   ]
 ]
 
