@@ -3,21 +3,26 @@
 #import "../iowa_crisp.typ": *
 
 #slide[
-
   = Proof Producing Horn Solving
 
-  #v(0.8em)
+  #v(0.5em)
 
-  #text(0.98em)[
+  #block(height: 4.6in, width: 100%)[
+    #align(center + horizon)[
+      #text(1.3em)[
 
-    #hide[
-      *Tactic `Zap`* \
-      Solve & Eliminate *_acyclic_* $kappa$-variables
+        #hide[
+          *Tactic `Zap`*\
+          Solve & Eliminate *_Acyclic_* $kappa$-variables
+        ]
+
+        *Tactic `Fix`* \
+        Solve & Eliminate *_Cyclic_* $kappa$-variables
+      ]
     ]
-    *Tactic `Fix`* \
-    Solve & Eliminate *_cyclic_* $kappa$-variables
   ]
 ]
+
 
 
 #let elim(body) = text(fill: luma(180), body)

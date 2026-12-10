@@ -487,7 +487,7 @@
       let mut off = 0;
       let n = cs.len()
       for i in 0..n {
-        // invariant: off == utf8_size(cs, i) && i < n
+        // invariant: off == utf8_size(cs, i) && i < cs.len()
         // lemma:  ∀i, i<=n -> utf8_size(cs, i) <= utf8_size(cs, n)
         off += write(cs[i], buf, off);
       }
