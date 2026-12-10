@@ -73,7 +73,7 @@
 
 #slide[
 
-  = Program Logic#super[★] _vs._ 21#super[st] Century Code
+  = Program Logic _vs._ 21#super[st] Century Code
 
   #v(1em)
 
@@ -82,7 +82,7 @@
 
 #slide[
 
-  = Program Logic#super[★] _vs._ 21#super[st] Century Code
+  = Program Logic _vs._ 21#super[st] Century Code
 
   #v(1em)
 

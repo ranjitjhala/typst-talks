@@ -278,6 +278,7 @@
   stroke: 0.5pt + color,
   radius: 0.2em,
   outset: (x: 0.15em, y: 0.15em),
+  baseline: 0.2em,
   {
     set text(top-edge: "bounds", bottom-edge: "bounds")
     box(height: 0.95em, baseline: 0.2em)
