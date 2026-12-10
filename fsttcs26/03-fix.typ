@@ -380,3 +380,59 @@
     )
   ]
 ]
+
+#slide[
+
+  = Proof Producing Horn Solving
+
+  #v(0.8em)
+
+  #text(0.98em)[
+
+    #hide[
+      *Tactic `Zap`* \
+      Solve *_acyclic_* $kappa$-variables
+
+    ]
+    *Tactic `Fix`* \
+    Solve *_cyclic_* $kappa$-variables
+  ]
+]
+
+#slide[
+
+  = Proof Producing Horn Solving
+
+  #v(0.8em)
+
+  #text(0.98em)[
+
+    #hide[
+      *Tactic `Zap`* \
+      Solve *_acyclic_* $kappa$-variables
+
+      *Tactic `Fix`* \
+      Solve *_cyclic_* $kappa$-variables
+    ]
+
+    *$mu$-Specifications* \
+    Proved with Lean machinery
+  ]
+]
+
+#slide[
+
+  #v(-4em)
+  = *$mu$-Specifications* proved with Lean
+
+  #v(3em)
+
+  #text(size: 2em)[`[demo]`]
+
+]
+
+// constraint: utf8_blah
+
+#slide[
+  #my-outline-fsttcs26(8)
+]
