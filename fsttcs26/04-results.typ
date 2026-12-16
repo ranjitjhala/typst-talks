@@ -35,39 +35,58 @@
 )
 
 #slide[
-  = Flux + #text(size: 1.2em)[`Flex`]: Case Studies
+
+  = Applications
+
+  #v(1em)
+
+  Program verifier for _Rust_
+]
+
+// #slide[
+
+//   = Program Verification
+//   #v(1em)
+//   #grid(
+//     columns: (1fr, 1fr),
+//     column-gutter: 1em,
+//     align: center + horizon,
+//     [Checking Rust with Flex], [Checking Lean with Flex],
+//   )
+// ]
+
+#slide[
+
+  = Checking Rust with #text(size: 1.2em)[`Flex`]
 
   #v(0.5em)
 
   #block(height: 4.6in, width: 100%)[
+    #align(center + horizon)[
+      #figure(image("../img/flux-flex.png", height: 1.7in))
 
-    #v(-1.5em)
-    #text(size: 1.05em)[None expressible in Flux's SMT backend] \
-    #v(0.5em)
-    #text(
-      size: 0.85em,
-      fill: luma(100),
-    )[_$mu$-definitions, quantified invariants, nonlinear arithmetic_]
+      #v(0.6em)
 
+      #text(size: 0.8em)[*$mu$-specifications, quantified invariants, nonlinear arithmetic,...*]
+
+      #text(size: 0.8em)[Not expressible with SMT backend]
+    ]
   ]
 ]
 
-
-#slide[
-  = Flux + #text(size: 1.2em)[`Flex`]: Case Studies
-
-  #v(0.5em)
-
-  #block(height: 4.6in, width: 100%)[
-    #v(-3em)
-    #text(size: 2em)[`Demo`]
-  ]
-]
+// #slide[
+//   = Flux + #text(size: 1.2em)[`Flex`]: Case Studies
+//   #v(0.5em)
+//   #block(height: 4.6in, width: 100%)[
+//     #v(-3em)
+//     #text(size: 2em)[`Demo`]
+//   ]
+// ]
 
 
 #slide[
 
-  = Flux + #text(size: 1.2em)[`Flex`]: Case Studies
+  = Checking Rust with Flux + #text(size: 1.2em)[`Flex`]
 
   #v(0.5em)
 
@@ -80,11 +99,11 @@
           rows: (4.3em, 4.3em, 4.3em, 4.3em),
           column-gutter: 0.9em,
           row-gutter: 0.6em,
-          case_card(
-            "Fibonacci",
-            [Imperative and memoized Fibonacci verified against *pure recursive specifications*],
-            [*147* rust · *4* chc · *119* proof],
-          ),
+          // case_card(
+          //   "Fibonacci",
+          //   [Imperative and memoized Fibonacci verified against *pure recursive specifications*],
+          //   [*147* rust · *4* chc · *119* proof],
+          // ),
           uncover("2-", case_card(
             "Sorting",
             [In-place insertion, quick, and merge sort return a *sorted permutation* of the input],
@@ -123,8 +142,8 @@
             [String searchers return matches *aligned with UTF-8 character boundaries*],
             [*1685* rust · *17* chc · *2949* proof],
           )),
-          uncover("8-", rect(
-            width: 100%,
+          grid.cell(colspan: 2, align: center, uncover("8-", rect(
+            width: 50% - 0.45em,
             height: 100%,
             fill: yellow.lighten(85%),
             stroke: 1pt + yellow.darken(15%),
@@ -137,9 +156,23 @@
               #text(size: 0.68em, fill: luma(80))[*59* chc · *6855* proof] \
               #text(size: 0.78em)[*6,725* Rust LoC · *2,782* Flux spec · 1238 s]
             ],
-          )),
+          ))),
         )
       ]
     ]
   ]
+]
+
+#slide[
+
+  = Applications
+
+  #v(1em)
+
+  Program verifier for _Rust_ & _*Lean*_
+]
+
+#slide[
+
+  = Flux + #text(size: 1.2em)[`Flex`]: Case Studies
 ]

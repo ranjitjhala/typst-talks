@@ -875,6 +875,17 @@
   ]
 ]
 
+#slide[
+  #uncover("2-")[== Must Prove _Rewritten_ Goal Implies _Original_]
+
+  #v(0.3em)
+
+  #figure(image("../img/boromir-simply-rewrite-meme.jpg", width: 60%))
+
+  #v(-1em)
+
+  #uncover("3-")[#text(size: 1.2em)[*Problem:* _Certify_ Rewrite $C' -> C[kappa := S]$]]
+]
 
 #slide[
   == *Problem:* _Certify_ Rewrite $C' -> C[kappa := S]$
@@ -1333,9 +1344,10 @@
           )
         ],
         uncover("3-")[
-          #text(size: 1.5em)[
-            *no*\
-            *goals*
+          #text(size: 0.8em)[
+            #v(1em)
+            *Goals*\
+            *accomplished!*
           ]
         ],
       )

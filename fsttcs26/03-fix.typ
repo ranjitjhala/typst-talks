@@ -2,6 +2,57 @@
 #import "@preview/fletcher:0.5.8" as fletcher: diagram, edge, node
 #import "../iowa_crisp.typ": *
 
+#let box-bg = rgb("#fafbfc")
+#let box-stroke = rgb("#dde2e8")
+#let box-stroke = rgb("#dde2e8")
+#let blue-bg = rgb("#eef4fc")
+#let green-bg = rgb("#f1f8f3")
+#let red-bg = rgb("#fdf2f2")
+#let amber-bg = rgb("#fef3c7")
+#let code-bg = rgb("#f7f8fa")
+
+// Generic flow box
+#let flow-box(
+  body,
+  stroke: 1.5pt + box-stroke,
+  fill: box-bg,
+  inset: (x: 0.7em, y: 0.5em),
+  radius: 8pt,
+  width: auto,
+) = {
+  box(
+    stroke: stroke,
+    fill: fill,
+    inset: inset,
+    radius: radius,
+    width: width,
+  )[#body]
+}
+
+
+
+#let elim(body) = text(fill: luma(180), body)
+#let ok = text(size: 0.85em, ttgreen[*$checkmark$*])
+#let bad = text(size: 0.85em, ttred[*$times$*])
+#let g_and = [$smAnd$]
+#let underMark(body, mark) = box(baseline: 0.2em)[#body#place(bottom + center, dy: 1.05em)[#mark]]
+
+#let goal_panel(width: auto, ctx, goal) = cstr_panel(width: width)[
+  #ctx
+  #v(-0.2em)
+  #line(length: 100%, stroke: 0.75pt + luma(150))
+  #v(-0.2em)
+  $tack.r space$ #goal
+  #v(0.55em)
+]
+
+#let hl_grey_it(size: 0.65em, body) = text(size: size, fill: luma(120), body)
+#let hlAtColor(color: luma(150), showStep, hideStep, body) = (
+  only(showStep, hl_even(color: color)[#body]) + only(hideStep, hl_even(color: white)[#body])
+)
+#let hlAt(showStep, hideStep, body) = only(showStep, hl_even(body)) + only(hideStep, hl_even(color: white)[#body])
+
+
 #slide[
   = Proof Producing Horn Solving
 
@@ -23,26 +74,168 @@
   ]
 ]
 
+// TODO:HEREHEREHEREHEREHEREHERE
 
+#slide[
+  = Solve & Eliminate *_Cyclic_* $kappa$-variables
 
-#let elim(body) = text(fill: luma(180), body)
-#let ok = text(size: 0.85em, ttgreen[*$checkmark$*])
-#let bad = text(size: 0.85em, ttred[*$times$*])
-#let g_and = [$smAnd$]
-#let underMark(body, mark) = box(baseline: 0.2em)[#body#place(bottom + center, dy: 1.05em)[#mark]]
+  #v(1em)
 
-#let goal_panel(width: auto, ctx, goal) = cstr_panel(width: width)[
-  #ctx
-  #v(-0.2em)
-  #line(length: 100%, stroke: 0.75pt + luma(150))
-  #v(-0.2em)
-  $tack.r space$ #goal
-  #v(0.55em)
+  Why not `Zap` cyclic $kappa$-variables too?
+
 ]
 
-#let hl_grey_it(size: 0.65em, body) = text(size: size, fill: luma(120), body)
-#let hlAt(showStep, hideStep, body) = only(showStep, hl_even(body)) + only(hideStep, hl_even(color: white)[#body])
+#slide[
+  = Why not `Zap` cyclic $kappa$-variables too?
 
+  #v(0.2em)
+
+  #set text(size: 0.9em)
+  // TODO:ZAP
+  #cstr_panel(width: 15.01em, linecolor: luma(150))[
+    $forall italic("lo"), italic("hi"),$ \
+    #h(1em) #ttblue[$kappa(italic("lo"), italic("hi"), italic("lo"))$] \
+    #h(
+      1em,
+    ) $and space forall i, space$#ttgreen[$kappa(i, italic("hi"), italic("lo"))$] $and$ #ttpurple[$i < italic("hi")$] $->$ \
+    #h(3em) $italic("lo") <= i and i < italic("hi")$ \
+    #h(3em) $and space$ $kappa(i + 1, italic("hi"), italic("lo"))$ \
+  ]
+
+  #uncover("2-")[
+    #v(-0.5em)
+    *Problem:* `Zap` solution is not well-founded!\
+    $kappa(z, italic("hi"), italic("lo")) dot(eq)$ #ttblue[$(z = italic("lo"))$] $smOr ($#hl_even(
+      color: red,
+    )[#ttgreen[$kappa(z − 1, italic("hi"), italic("lo"))$]] $smAnd$ #ttpurple[$z − 1 < italic("hi")$]$)$
+  ]
+]
+
+#slide[
+  == #text(size: 1.2em)[`Fix`]: Predicate Abstraction with Templates#super[#sym.dagger]
+
+  #v(1em)
+
+  #uncover("2-")[
+    *Step 1* Collect _templates_ (library + constraints) \
+
+    #stack(
+      dir: ltr,
+      spacing: 0.5em,
+
+      flow-box(inset: (x: 0.7em, y: 0.4em))[#text(size: 0.68em)[```lean def leq(a,b) := a <= b```]],
+      flow-box(inset: (x: 0.7em, y: 0.4em))[#text(size: 0.68em)[```lean def lt(a,b) := a < b```]],
+      flow-box(inset: (x: 0.7em, y: 0.4em))[#text(size: 0.68em)[```lean def eq(a,b) := a = b```]],
+    )
+  ]
+
+  #uncover("3-")[
+    *Step 2* Initialize solution by _conjoining_ instances #ttwhite[z]
+
+    $kappa(z, italic("hi"), italic("lo")) dot(eq)
+    italic("lo") <= z
+    smAnd
+    z <= italic("lo")
+    smAnd
+    z <= italic("hi")
+    smAnd
+    z < italic("hi")
+    smAnd
+    z = italic("lo")
+    smAnd dots.c$
+  ]
+
+  #v(0.5em)
+
+  #uncover("4-")[
+    *Step 3* Weaken by dropping conjuncts till fixpoint...
+  ]
+
+  #text(0.5em)[Graf & Saidi 1997, Flanagan & Leino 2000]
+]
+
+
+#slide[
+  = #text(size: 1.2em)[`Fix`]: Weaken Until Fixpoint #h(1em) #hl_grey_it(size: 1em)[_round 1_]
+
+  #v(0.5em)
+
+  #block(height: 4.6in, width: 100%)[
+    #align(center + top)[
+      #v(0.6em)
+      #set text(size: 0.6em)
+      #set par(leading: 0.45em)
+
+      #align(center)[
+        #hl_grey_it(size: 1.2em)[_*Candidate Solution:*_]
+        #h(0.2em)
+        #hlAt("3-", "-2")[
+          #kv[$kappa(z, italic("hi"), italic("lo"))$] $dot(eq)$
+          $italic("lo") <= z$
+          $smAnd$
+          $z <= italic("lo")$
+          $smAnd$
+          $z <= italic("hi")$
+          $smAnd$
+          $z < italic("hi")$
+          $smAnd$
+          $z = italic("lo")$
+          $smAnd dots.c$
+        ]
+      ]
+
+      #v(0.6em)
+
+      #align(center)[
+        #grid(
+          columns: (auto, auto),
+          column-gutter: 1.5em,
+          row-gutter: 1.5em,
+          align: top,
+          // center + horizon,
+          uncover("2-")[#text(size: 1.4em)[*Constraint*]],
+          uncover("3-")[#text(size: 1.4em)[*Lean Oracle#super[#sym.dagger]*]],
+
+          uncover("2-")[
+            #cstr_panel(width: 16em, linecolor: white)[
+              #v(-0.4em)
+              $forall italic("lo"), italic("hi"),$ \
+              #h(1em) #hlAtColor("2-", "1")[#kv[$kappa(italic("lo"), italic("hi"), italic("lo"))$]] \
+              #h(1em) $and space forall i, space kappa(i, italic("hi"), italic("lo")) and i < italic("hi") ->$ \
+              #h(2em) $italic("lo") <= i and i < italic("hi")$ \
+              #h(2em) $and space kappa(i + 1, italic("hi"), italic("lo"))$ \
+            ]
+          ],
+          [
+            #uncover("3-")[
+              #goal_panel(
+                width: 26em,
+                [
+                  $italic("lo"), italic("hi") : sans("Int")$
+                ],
+                [
+                  #hlAt("3-", "1-2")[
+                    $italic("lo") <= italic("lo")$
+                    #g_and
+                    $italic("lo") <= italic("lo")$
+                    #g_and
+                    $italic("lo") <= italic("hi")$
+                    #g_and
+                    $italic("lo") < italic("hi")$
+                    #g_and
+                    $italic("lo") = italic("lo")$
+                    #g_and $dots.c$
+                  ]
+                ],
+              )
+              #super[#sym.dagger] `grind` + `aesop` or _any_ Lean tactic
+            ]
+          ],
+        )
+      ]
+    ]
+  ]
+]
 // Slide 24: Fix: weaken until fixpoint (round 1)
 #slide[
   = #text(size: 1.2em)[`Fix`]: Weaken Until Fixpoint #h(1em) #hl_grey_it(size: 1em)[_round 1_]
@@ -353,8 +546,8 @@
             )),
             uncover("3-", text(size: 1.5em)[
               #v(0.5em)
-              *no*\
-              *goals*
+              *Goals*\
+              *accomplished!*
             ]),
           )
         ]
@@ -417,49 +610,47 @@
 
   #text(0.98em)[
 
-    #hide[
-      *Tactic `Zap`* \
-      Solve *_acyclic_* $kappa$-variables
 
-    ]
+    *Tactic `Zap`* \
+    Solve *_acyclic_* $kappa$-variables
+
     *Tactic `Fix`* \
     Solve *_cyclic_* $kappa$-variables
   ]
 ]
 
+// #slide[
+
+//   = Proof Producing Horn Solving
+
+//   #v(0.8em)
+
+//   #text(0.98em)[
+
+//     #hide[
+//       *Tactic `Zap`* \
+//       Solve *_acyclic_* $kappa$-variables
+
+//       *Tactic `Fix`* \
+//       Solve *_cyclic_* $kappa$-variables
+//     ]
+
+//     *$mu$-Specifications* \
+//     Proved with tactics & lemmas
+//   ]
+// ]
+
 #slide[
 
-  = Proof Producing Horn Solving
+  #v(-5em)
+  = *$mu$-Specifications* \
+  Proved with tactics & lemmas
 
-  #v(0.8em)
-
-  #text(0.98em)[
-
-    #hide[
-      *Tactic `Zap`* \
-      Solve *_acyclic_* $kappa$-variables
-
-      *Tactic `Fix`* \
-      Solve *_cyclic_* $kappa$-variables
-    ]
-
-    *$mu$-Specifications* \
-    Proved with Lean machinery
-  ]
-]
-
-#slide[
-
-  #v(-4em)
-  = *$mu$-Specifications* proved with Lean
-
-  #v(3em)
+  #v(1em)
 
   #text(size: 2em)[`[demo]`]
 
 ]
-
-// constraint: utf8_blah
 
 #slide[
   #my-outline-fsttcs26(8)

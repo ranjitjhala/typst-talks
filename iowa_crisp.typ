@@ -221,8 +221,8 @@
     [#v(-0.5em) Refinements & Constraints],
     [#text(1.2em)[*3. Solver*]],
     [#v(-0.5em) Proof Producing Horn Solver],
-    [#v(0.5em) #text(1.2em)[*4. Results*]],
-    [#v(-0.5em) Flux+Flex Case Studies],
+    [#v(0.5em) #text(1.2em)[*4. Applications*]],
+    [#v(-0.5em) Program verification],
   )
 
   if full {

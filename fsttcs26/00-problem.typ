@@ -7,7 +7,7 @@
 
   #v(1em)
 
-  #figure(image("../img/flux.png", width: 40%))
+  #figure(image("../img/flex-logo.png", width: 45%))
 
   #v(0.5em)
 
@@ -198,7 +198,7 @@
 
   #v(-0.6em)
 
-  *Problem:* Need invariant on _implicit_ iterator state!
+  *Problem:* Need invariant on _implicit_ `Iterator` state!
 
 ]
 
@@ -354,8 +354,8 @@
 
   #v(-0.5em)
 
-  Fills `buf` with UTF8 encoding for `cs`
-
+  Fill `buf` with UTF8 encoding for `cs` (1-4 bytes per char)
+  // #text(size: 0.8em)[1-4 bytes _per_ char]
 ]
 
 #slide[
