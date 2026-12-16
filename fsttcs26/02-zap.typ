@@ -661,7 +661,7 @@
           #v(1em)
 
           #cstr_panel(width: 18.15em)[
-            #text(size: 1.05em)[
+            #text(size: .95em)[
               $kappa(v, x, y) space dot(eq) space #ttblack[*$???$*]$
             ]
           ]
@@ -693,16 +693,16 @@
           #h(2em) #hl[#ttblue[$v < x and v < y$]] \
           $and space P ->$ \
           #h(1em) $forall v, space Q ->$ \
-          #h(2em) #hl[#kv[$kappa(v, x, y)$]] \
+          #h(2em) #hl(fill: green)[#kv[$kappa(v, x, y)$]] \
           $and space not P ->$ \
           #h(1em) $forall v, space R ->$ \
-          #h(2em) #hl[#kv[$kappa(v, x, y)$]] \
+          #h(2em) #hl(fill: purple)[#kv[$kappa(v, x, y)$]] \
         ],
         [
           #v(-5em)
 
           *Key Idea*\
-          Collect hypotheses _defining_ $kappa$-#flathl[heads]
+          Collect hypotheses _defining_ $kappa$-heads
 
           #v(1em)
 
@@ -739,16 +739,16 @@
           #h(2em) #hl[#ttblue[$v < x and v < y$]] \
           $and space #ttgreen[*$P$*] ->$ \
           #h(1em) $forall v, space #ttgreen[*$Q$*] ->$ \
-          #h(2em) #hl[#kv[$kappa(v, x, y)$]] \
+          #h(2em) #hl(fill: green)[#kv[$kappa(v, x, y)$]] \
           $and space #ttpurple[*$not P$*] ->$ \
           #h(1em) $forall v, space #ttpurple[*$R$*] ->$ \
-          #h(2em) #hl[#kv[$kappa(v, x, y)$]] \
+          #h(2em) #hl(fill: purple)[#kv[$kappa(v, x, y)$]] \
         ],
         [
           #v(-5em)
 
           *Key Idea*\
-          Collect hypotheses _defining_ $kappa$-#flathl[heads]
+          Collect hypotheses _defining_ $kappa$-heads
 
           #v(1em)
 
@@ -996,61 +996,58 @@
 ]
 
 
+// #slide[
+//   == *Problem:* _Certify_ Rewrite $C' -> C[kappa := S]$
 
+//   #v(0.5em)
 
+//   #block(height: 4.6in, width: 100%)[
+//     #align(center + horizon)[
+//       #set text(size: 0.6em)
+//       #set par(leading: 0.4em)
 
-#slide[
-  == *Problem:* _Certify_ Rewrite $C' -> C[kappa := S]$
+//       #grid(
+//         columns: (auto, auto, auto),
+//         column-gutter: 1.5em,
+//         row-gutter: 0.5em,
+//         align: center + horizon,
+//         [*$C'$*], [], [*$C[kappa := S]$*],
+//         cstr_panel(width: 10em)[
+//           #v(-0.5em)
+//           $forall x, y,$ \
+//           #h(1em) $forall v, space S ->$ \
+//           #h(2em) #ttblue[$v < x and v < y$] \
+//           $and space #ttgreen[*$P$*] ->$ \
+//           #h(1em) $forall v, space #ttgreen[*$Q$*] ->$ \
+//           #h(2em) *$top$* \
+//           $and space #ttpurple[*$not P$*] ->$ \
+//           #h(1em) $forall v, space #ttpurple[*$R$*] ->$ \
+//           #h(2em) *$top$* \
+//         ],
+//         diagram(
+//           spacing: (1.5em, 0em),
+//           edge((0, 0), (1.5, 0), "->", stroke: 2pt + black, label: [], label-sep: 0.8em),
+//         ),
+//         cstr_panel(width: 16em)[
+//           #v(-0.5em)
+//           $forall x, y,$ \
+//           #h(1em) $forall v, space S ->$ \
+//           #h(2em) #ttblue[$v < x and v < y$] \
+//           $and space #ttgreen[*$P$*] ->$ \
+//           #h(1em) $forall v, space #ttgreen[*$Q$*] ->$ \
+//           #h(2em) $ksol$ \
+//           $and space #ttpurple[*$not P$*] ->$ \
+//           #h(1em) $forall v, space #ttpurple[*$R$*] ->$ \
+//           #h(2em) $ksol$ \
+//         ],
+//       )
 
-  #v(0.5em)
+//       #v(0.5em)
 
-  #block(height: 4.6in, width: 100%)[
-    #align(center + horizon)[
-      #set text(size: 0.6em)
-      #set par(leading: 0.4em)
-
-      #grid(
-        columns: (auto, auto, auto),
-        column-gutter: 1.5em,
-        row-gutter: 0.5em,
-        align: center + horizon,
-        [*$C'$*], [], [*$C[kappa := S]$*],
-        cstr_panel(width: 10em)[
-          #v(-0.5em)
-          $forall x, y,$ \
-          #h(1em) $forall v, space S ->$ \
-          #h(2em) #ttblue[$v < x and v < y$] \
-          $and space #ttgreen[*$P$*] ->$ \
-          #h(1em) $forall v, space #ttgreen[*$Q$*] ->$ \
-          #h(2em) *$top$* \
-          $and space #ttpurple[*$not P$*] ->$ \
-          #h(1em) $forall v, space #ttpurple[*$R$*] ->$ \
-          #h(2em) *$top$* \
-        ],
-        diagram(
-          spacing: (1.5em, 0em),
-          edge((0, 0), (1.5, 0), "->", stroke: 2pt + black, label: [], label-sep: 0.8em),
-        ),
-        cstr_panel(width: 16em)[
-          #v(-0.5em)
-          $forall x, y,$ \
-          #h(1em) $forall v, space S ->$ \
-          #h(2em) #ttblue[$v < x and v < y$] \
-          $and space #ttgreen[*$P$*] ->$ \
-          #h(1em) $forall v, space #ttgreen[*$Q$*] ->$ \
-          #h(2em) $ksol$ \
-          $and space #ttpurple[*$not P$*] ->$ \
-          #h(1em) $forall v, space #ttpurple[*$R$*] ->$ \
-          #h(2em) $ksol$ \
-        ],
-      )
-
-      #v(0.5em)
-
-      $kappa(v, x, y) space dot(eq) space bot smOr (#ttgreen[*$(P smAnd Q)$*] smOr #ttpurple[*$(smNot P smAnd R)$*]) space dot(eq)$ *$S$*
-    ]
-  ]
-]
+//       $kappa(v, x, y) space dot(eq) space bot smOr (#ttgreen[*$(P smAnd Q)$*] smOr #ttpurple[*$(smNot P smAnd R)$*]) space dot(eq)$ *$S$*
+//     ]
+//   ]
+// ]
 
 
 
@@ -1194,7 +1191,7 @@
           #h(2em) #ttblue[*$sans("id")$*] \
           $and space "_" ->$ \
           #h(1em) $forall space "_", space "_" ->$ \
-          #h(2em) #hl[#ttgreen[*$sans("right") dot sans("left")$*]] \
+          #h(2em) #hl(fill: green)[#ttgreen[*$sans("right") dot sans("left")$*]] \
           $and space "_" ->$ \
           #h(1em) $forall space "_", space "_" ->$ \
           #h(2em) #ttpurple[*$sans("right") dot sans("right")$*]\
@@ -1205,7 +1202,7 @@
           #h(2em) #ttblue[$v < x and v < y$] \
           $and space P ->$ \
           #h(1em) $forall v, space Q ->$ \
-          #h(2em) #hl[#ttgreen[*$top$*]] \
+          #h(2em) #hl(fill: green)[#ttgreen[*$top$*]] \
           $and space not P ->$ \
           #h(1em) $forall v, space R ->$ \
           #h(2em) #ttpurple[*$top$*]\
@@ -1217,7 +1214,7 @@
           #h(2em) #ttblue[$v < x and v < y$] \
           $and space #ttgreen[$P$] ->$ \
           #h(1em) $forall v, space #ttgreen[$Q$] ->$ \
-          #h(2em) $bot smOr$ (#hl[#ttgreen[*$(P smAnd Q)$*]] $smOr (not P smAnd R)$) \
+          #h(2em) $bot smOr$ (#hl(fill: green)[#ttgreen[*$(P smAnd Q)$*]] $smOr (not P smAnd R)$) \
           $and space #ttpurple[$not P$] ->$ \
           #h(1em) $forall v, #ttpurple[$space R$] ->$ \
           #h(2em) $bot smOr ((P and Q) smOr$ #ttpurple[$(smNot P smAnd R)$])\
@@ -1255,7 +1252,7 @@
           #h(2em) #ttgreen[*$sans("right") dot sans("left")$*] \
           $and space "_" ->$ \
           #h(1em) $forall space "_", space "_" ->$ \
-          #h(2em) #hl[#ttpurple[*$sans("right") dot sans("right")$*]] \
+          #h(2em) #hl(fill: purple)[#ttpurple[*$sans("right") dot sans("right")$*]] \
         ],
         cstr_panel[
           $forall x, y,$ \
@@ -1266,7 +1263,7 @@
           #h(2em) #ttgreen[*$top$*] \
           $and space not P ->$ \
           #h(1em) $forall v, space R ->$ \
-          #h(2em) #hl[#ttpurple[*$top$*]]\
+          #h(2em) #hl(fill: purple)[#ttpurple[*$top$*]]\
         ],
         [#text(size: 2em)[*$-->$*]],
         cstr_panel[
@@ -1278,7 +1275,7 @@
           #h(2em) $bot smOr$ (#ttgreen[*$(P smAnd Q)$*] $smOr (not P smAnd R)$) \
           $and space #ttpurple[$not P$] ->$ \
           #h(1em) $forall v, #ttpurple[$space R$] ->$ \
-          #h(2em) $bot smOr ((P and Q) smOr$ #hl[#ttpurple[$(smNot P smAnd R)$]])\
+          #h(2em) $bot smOr ((P and Q) smOr$ #hl(fill: purple)[#ttpurple[$(smNot P smAnd R)$]])\
         ],
       )
 

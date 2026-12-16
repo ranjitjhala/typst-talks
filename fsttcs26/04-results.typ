@@ -163,6 +163,18 @@
   ]
 ]
 
+
+#slide[
+
+  #v(-5em)
+  = Checking Rust with Flux + #text(size: 1.2em)[`Flex`]
+
+  #v(3em)
+
+  #text(size: 2em)[`[demo]`]
+
+]
+
 #slide[
 
   = Applications
@@ -174,5 +186,12 @@
 
 #slide[
 
-  = Flux + #text(size: 1.2em)[`Flex`]: Case Studies
+  #v(-5em)
+
+  = Refined Lean with #text(size: 1.2em)[`Flex`]
+
+  #v(3em)
+
+  #text(size: 2em)[`[demo]`]
+
 ]

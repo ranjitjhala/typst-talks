@@ -129,6 +129,7 @@
     )
   ]
 
+  #v(-0.2em)
   #uncover("3-")[
     *Step 2* Initialize solution by _conjoining_ instances #ttwhite[z]
 
@@ -145,13 +146,13 @@
     smAnd dots.c$
   ]
 
-  #v(0.5em)
+  #v(0.3em)
 
   #uncover("4-")[
     *Step 3* Weaken by dropping conjuncts till fixpoint...
   ]
 
-  #text(0.5em)[Graf & Saidi 1997, Flanagan & Leino 2000]
+  #text(0.4em)[Graf & Saidi 1997, Flanagan & Leino 2000]
 ]
 
 
@@ -640,17 +641,17 @@
 //   ]
 // ]
 
-#slide[
+// #slide[
 
-  #v(-5em)
-  = *$mu$-Specifications* \
-  Proved with tactics & lemmas
+//   #v(-5em)
+//   = *$mu$-Specifications* \
+//   Proved with tactics & lemmas
 
-  #v(1em)
+//   #v(1em)
 
-  #text(size: 2em)[`[demo]`]
+//   #text(size: 2em)[`[demo]`]
 
-]
+// ]
 
 #slide[
   #my-outline-fsttcs26(8)

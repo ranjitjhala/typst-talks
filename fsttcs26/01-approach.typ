@@ -218,11 +218,22 @@
             columns: (auto, auto, auto),
             column-gutter: (1em, 0.4em),
             row-gutter: 0.6em,
-            align: (right + horizon, left + horizon, left + horizon),
-            uncover("3-")[*Sorts*], uncover("3-")[$b$], uncover("3-")[$::= upright("Int") mid(|) upright("Bool") mid(|) upright("BitVec") space n mid(|) dots.c$],
-            uncover("4-")[*Atoms*], uncover("4-")[$p$], uncover("4-")[$::= phi.alt mid(|) #ttblue[$kappa$] (t_1,...,t_n)$],
-            uncover("5-")[*Constraints*], uncover("5-")[$c$], uncover("5-")[$::= p mid(|) c and c mid(|) p -> c mid(|) forall x : b. space c$],
-            uncover("6-")[*Horn Constraints*], uncover("6-")[$C$], uncover("6-")[$::= exists #ttblue[$kappa$]. space c$],
+            align: (right + bottom, left + bottom, left + bottom),
+            uncover("3-")[*Sorts*],
+            uncover("3-")[$b$],
+            uncover("3-")[$::= upright("Int") mid(|) upright("Bool") mid(|) upright("BitVec") space n mid(|) dots.c$],
+
+            uncover("4-")[*Atoms*],
+            uncover("4-")[$p$],
+            uncover("4-")[$::= phi.alt mid(|) #ttblue[$kappa$] (t_1,...,t_n)$],
+
+            uncover("5-")[*Constraints*],
+            uncover("5-")[$c$],
+            uncover("5-")[$::= p mid(|) c and c mid(|) p -> c mid(|) forall x : b. space c$],
+
+            uncover("6-")[*Horn Constraints*],
+            uncover("6-")[$C$],
+            uncover("6-")[$::= exists #ttblue[$kappa$]. space c$],
           )
         ]
       ]
