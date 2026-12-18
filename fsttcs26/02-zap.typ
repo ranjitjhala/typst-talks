@@ -137,8 +137,9 @@
   = Solve for $kappa$-variables
 
   #v(1em)
-
-  Constraint partitions $kappa$-variables into _two kinds_
+  #uncover("2-")[
+    Constraint partitions $kappa$-variables into _two kinds_
+  ]
 ]
 
 #slide[
@@ -253,6 +254,7 @@
           )
         ]
         #align(center)[#ttgreen[*Acyclic:* *$kappa_1$*, *$kappa_3$*] #h(0.5em) #ttblue[*Cyclic:* *$kappa_2$*]]
+        Feedback vertex set
       ]
     ]
   ]
